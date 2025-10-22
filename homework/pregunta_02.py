@@ -15,3 +15,19 @@ def pregunta_02():
     [('A', 8), ('B', 7), ('C', 5), ('D', 6), ('E', 14)]
 
     """
+    apariciones = []
+    with open("files/input/data.csv", "r") as file:
+        entradas = [linea.split("\t")[0] for linea in list(file)]
+        entradas.sort()
+        letra_anterior = entradas[0]
+        contador = 0
+        for letra in entradas:
+            if letra == letra_anterior:
+                contador += 1
+            else:
+                apariciones.append((letra_anterior, contador))
+                contador = 1
+            letra_anterior = letra
+        apariciones.append((letra_anterior, contador))
+                
+    return apariciones

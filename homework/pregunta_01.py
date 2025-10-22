@@ -9,8 +9,14 @@ utilizar pandas, numpy o scipy.
 def pregunta_01():
     """
     Retorne la suma de la segunda columna.
-
     Rta/
     214
 
     """
+    with open("files/input/data.csv", "r") as file:
+        total = 0
+        for line in file:
+            columns = line.split("\t")
+            total += int(columns[1])
+    return total
+

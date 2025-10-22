@@ -16,3 +16,19 @@ def pregunta_11():
 
 
     """
+    with open("files/input/data.csv", "r") as file:
+        entradas = [linea.split("\t")[1:4:2] for linea in file]
+        diccionario = {}
+
+        for numero, letras in entradas:
+            numero = int(numero)
+            letras = letras.split(",")
+            for letra in letras:
+                if letra not in diccionario:
+                    diccionario[letra] = numero
+                else:
+                    diccionario[letra] += numero
+
+        ordenado = dict(sorted(diccionario.items()))
+
+        return ordenado

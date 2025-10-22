@@ -15,3 +15,19 @@ def pregunta_03():
     [('A', 53), ('B', 36), ('C', 27), ('D', 31), ('E', 67)]
 
     """
+    conteo_por_letra = []
+    with open("files/input/data.csv", "r") as file:
+        entradas = [linea.split("\t")[0:2] for linea in list(file)]
+        entradas.sort()
+        letra_anterior = entradas[0][0]
+        contador = 0
+        for tupla in entradas:
+            if tupla[0] == letra_anterior:
+                contador += int(tupla[1])
+            else:
+                conteo_por_letra.append((letra_anterior, contador))
+                contador = int(tupla[1])
+            letra_anterior = tupla[0]
+        conteo_por_letra.append((letra_anterior, contador))
+                
+    return conteo_por_letra

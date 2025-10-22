@@ -24,3 +24,18 @@ def pregunta_09():
      'jjj': 18}}
 
     """
+    with open("files/input/data.csv", "r") as file:
+        entradas = [linea.strip().split("\t")[4].split(",") for linea in file]
+        diccionario = {}
+
+        for linea in entradas:
+            for par in linea:
+                cadena, _ = par.split(":")
+                if cadena not in diccionario:
+                    diccionario[cadena] = 1
+                else:
+                    diccionario[cadena] += 1
+        
+        ordenado = dict(sorted(diccionario.items()))
+
+        return ordenado

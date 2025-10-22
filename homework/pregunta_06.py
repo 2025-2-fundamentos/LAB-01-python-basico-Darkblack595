@@ -26,3 +26,24 @@ def pregunta_06():
      ('jjj', 5, 17)]
 
     """
+    with open("files/input/data.csv") as file:
+        procesado = [linea.strip().split("\t")[4].split(",") for linea in file]
+        elementos = {}
+
+        for diccionario in procesado:
+            for par in diccionario:
+                cadena, valor = par.split(":")
+                valor = int(valor)
+                if cadena not in elementos:
+                    elementos[cadena] = [valor, valor]
+                else:
+                    if elementos[cadena][0] > valor:
+                        elementos[cadena][0] = valor
+                    if elementos[cadena][1] < valor:
+                        elementos[cadena][1] = valor
+        
+        resultado = [(cadena, valores[0], valores[1]) for cadena, valores in list(elementos.items())]
+
+        resultado.sort()
+
+        return resultado

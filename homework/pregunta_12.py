@@ -15,3 +15,17 @@ def pregunta_12():
     {'A': 177, 'B': 187, 'C': 114, 'D': 136, 'E': 324}
 
     """
+    with open("files/input/data.csv", "r") as file:
+        entradas = [linea.strip().split("\t")[0:5:4] for linea in file]
+        diccionario = {}
+
+        for letra, listado in entradas:
+            suma = sum(map(lambda x: int(x.split(":")[1]), listado.split(",")))
+            if letra not in diccionario:
+                diccionario[letra] = suma
+            else:
+                diccionario[letra] += suma
+
+        ordenado = dict(sorted(diccionario.items()))
+
+        return ordenado

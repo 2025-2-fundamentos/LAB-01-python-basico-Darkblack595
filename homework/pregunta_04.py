@@ -5,6 +5,8 @@ solo puede utilizar las funciones y librerias basicas de python. No puede
 utilizar pandas, numpy o scipy.
 """
 
+import re
+
 
 def pregunta_04():
     """
@@ -26,3 +28,18 @@ def pregunta_04():
      ('12', 3)]
 
     """
+    with open("files/input/data.csv") as file:
+        fechas = [linea.split("\t")[2] for linea in list(file)]
+        registros = {}
+        regex = r"-(\d{2})-"
+        deteccion = [re.search(regex, fecha).group(1) for fecha in fechas]
+        for elemento in deteccion:
+            if elemento not in registros:
+                registros[elemento] = 1
+            else:
+                registros[elemento] += 1
+
+        registros = list(registros.items())
+        registros.sort()
+    
+    return registros

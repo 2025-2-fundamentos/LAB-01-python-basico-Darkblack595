@@ -27,3 +27,21 @@ def pregunta_08():
      (9, ['A', 'B', 'C', 'E'])]
 
     """
+    with open("files/input/data.csv", "r") as file:
+        entradas = [linea.split("\t")[0:2] for linea in file]
+        diccionario = {}
+        for letra, numero in entradas:
+            numero = int(numero)
+            if numero not in diccionario:
+                diccionario[numero] = [letra]
+            else:
+                if letra not in diccionario[numero]:
+                    diccionario[numero].append(letra)
+        
+        for key in diccionario.keys():
+            diccionario[key].sort()
+        
+        resultado = list(diccionario.items())
+        resultado.sort()
+
+        return resultado
